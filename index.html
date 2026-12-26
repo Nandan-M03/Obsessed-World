@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obsession World</title>
+<meta name="description" content="Welcome to the World of Obsessed People: symbol portraits, living symbol eyes and flower alphabet bouquets.">
+<meta name="theme-color" content="#fbeee9">
+<link rel="icon" type="image/svg+xml" href="rose.svg">
+<link rel="apple-touch-icon" href="profile.png">
+<meta property="og:title" content="Obsession World">
+<meta property="og:image" content="profile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600&family=Great+Vibes&family=Playfair+Display:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="view active" aria-labelledby="homeTitle">
+    <header class="hero">
+      <img src="rose.svg" alt="A red rose on a bent stem" class="logo" width="130" height="162">
+      <p class="brand">Obsession World</p>
+      <h1 id="homeTitle">Welcome to the World of Obsessed People</h1>
+      <p class="sub">Choose your obsession</p>
+    </header>
+    <nav class="cards" aria-label="Features">
+      <a class="card" href="#portrait">
+        <span class="card-art" aria-hidden="true"><span class="art-symbols">@%#*+=~:.<br>#@@%*+=:..<br>%#@@@#*+~:<br>*%#@@%#=:.</span></span>
+        <h2>Symbol Portrait</h2>
+        <p>Turn a photograph into art made only of symbols.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+      <a class="card" href="#eyes">
+        <span class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 160 80" class="eye-icon">
+            <path class="eye-white" d="M10 40 Q80 -12 150 40 Q80 92 10 40Z"/>
+            <g class="eye-iris"><circle cx="80" cy="40" r="21" fill="#8a3b52"/><circle cx="80" cy="40" r="9" fill="#2a1118"/><circle cx="87" cy="33" r="4" fill="#fff"/></g>
+            <path class="eye-line" d="M10 40 Q80 -12 150 40 M10 40 Q80 92 150 40"/>
+          </svg>
+        </span>
+        <h2>Living Symbol Eyes</h2>
+        <p>Watch your own eyes, drawn in symbols, softly blink.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+      <a class="card" href="#bouquet">
+        <span class="card-art" aria-hidden="true"><canvas id="cardBouquet" width="480" height="300"></canvas></span>
+        <h2>Flower Alphabet Bouquet</h2>
+        <p>Spell a name and watch it bloom into a bouquet.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- SYMBOL PORTRAIT -->
+  <section id="portrait" class="view" aria-labelledby="portraitTitle">
+    <div class="topbar"><a class="btn ghost back" href="#home">&larr; Back</a><h2 id="portraitTitle" tabindex="-1">Symbol Portrait</h2></div>
+    <label class="drop" id="pDrop">
+      <input type="file" id="pFile" accept="image/jpeg,image/png" class="visually-hidden">
+      <strong>Choose a photo</strong>
+      <span>or drop a JPG or PNG here</span>
+      <small class="privacy">&#128274; Your photo is processed in your browser and is never uploaded.</small>
+    </label>
+    <p class="msg" id="pMsg" role="status"></p>
+    <div id="pWork" class="work" hidden>
+      <div class="panel controls">
+        <label>Detail level <output id="pDetailOut"></output><input type="range" id="pDetail" min="60" max="320" value="180"></label>
+        <label>Symbol size <output id="pSizeOut"></output><input type="range" id="pSize" min="70" max="170" value="120"></label>
+        <label>Contrast <output id="pContrastOut"></output><input type="range" id="pContrast" min="60" max="220" value="125"></label>
+        <label>Before / after <output id="pCompareOut"></output><input type="range" id="pCompare" min="0" max="100" value="0"></label>
+        <div class="row">
+          <button class="btn" id="pDownload">Download JPG</button>
+          <button class="btn ghost" id="pNew">Another photo</button>
+        </div>
+      </div>
+      <div class="panel stage">
+        <canvas id="pCanvas" role="img" aria-label="Before and after preview of your symbol portrait"></canvas>
+        <p class="hint">Slide &ldquo;Before / after&rdquo; to reveal the original photo from the left.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVING EYES -->
+  <section id="eyes" class="view" aria-labelledby="eyesTitle">
+    <div class="topbar"><a class="btn ghost back" href="#home">&larr; Back</a><h2 id="eyesTitle" tabindex="-1">Living Symbol Eyes</h2></div>
+    <label class="drop" id="eDrop">
+      <input type="file" id="eFile" accept="image/jpeg,image/png" class="visually-hidden">
+      <strong>Choose a clear, front-facing photo</strong>
+      <span>JPG or PNG, eyes open, good light</span>
+      <small class="privacy">&#128274; Your photo is processed in your browser and is never uploaded.</small>
+    </label>
+    <p class="msg" id="eMsg" role="status"></p>
+    <div id="eWork" hidden>
+      <div class="panel">
+        <h3>Your blinking symbol eyes</h3>
+        <canvas id="eArt" role="img" aria-label="Blinking eyes drawn in symbols"></canvas>
+        <div class="row center">
+          <button class="btn" id="eJpg">Download JPG</button>
+          <button class="btn" id="eGif">Download GIF</button>
+          <button class="btn ghost" id="eBlink">Blink now</button>
+          <button class="btn ghost" id="eNew">Another photo</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Close-up analysis</h3>
+        <div class="analysis">
+          <figure>
+            <canvas id="eFace" role="img" aria-label="Enhanced close-up of the face"></canvas>
+            <figcaption><label class="check"><input type="checkbox" id="eMarks" checked> Show eyelid, iris and brow outlines</label></figcaption>
+          </figure>
+          <div class="eye-cards" id="eDetails"></div>
+        </div>
+        <p class="hint">Contrast and sharpness are enhanced from your own pixels. Nothing is added or redrawn. The notes are visual estimates and depend on lighting and resolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUQUET -->
+  <section id="bouquet" class="view" aria-labelledby="bouquetTitle">
+    <div class="topbar"><a class="btn ghost back" href="#home">&larr; Back</a><h2 id="bouquetTitle" tabindex="-1">Flower Alphabet Bouquet</h2></div>
+    <div class="bouquet-layout">
+      <div class="panel stage sticky">
+        <canvas id="bCanvas" width="1000" height="1300" role="img" aria-label="Your bouquet"></canvas>
+        <p class="hint" id="bSpelled" aria-live="polite"></p>
+      </div>
+      <div class="bouquet-controls">
+        <div class="panel">
+          <form id="bForm" class="row">
+            <input type="text" id="bWord" placeholder="Type a name or word" maxlength="40" autocomplete="off" aria-label="Name or word">
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <div id="keyboard" class="keyboard" aria-label="Flower keyboard"></div>
+          <div class="row center">
+            <button class="btn ghost" id="bUndo">Undo</button>
+            <button class="btn ghost" id="bClear">Clear</button>
+            <button class="btn ghost" id="bShuffle">Shuffle</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Wrapper</h3>
+          <div class="swatches" id="wrapSwatches"></div>
+          <h3>Ribbon</h3>
+          <div class="swatches" id="ribbonSwatches"></div>
+        </div>
+        <div class="panel">
+          <h3>Gift tag</h3>
+          <textarea id="tagText" rows="3" maxlength="90" placeholder="Write your message"></textarea>
+          <label class="field">Font
+            <select id="tagFont">
+              <option value="Great Vibes">Great Vibes</option>
+              <option value="Dancing Script">Dancing Script</option>
+              <option value="Caveat">Caveat</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="Playfair Display">Playfair Italic</option>
+            </select>
+          </label>
+          <div class="swatches" id="tagSwatches"></div>
+          <button class="btn wide" id="bDownload">Download JPG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Made with obsession &middot; your photos stay on your device</footer>
+
+<script src="app.js"></script>
+<script src="portrait.js"></script>
+<script src="gif.js"></script>
+<script src="eyes.js"></script>
+<script src="flowers.js"></script>
+<script src="bouquet.js"></script>
+</body>
+</html>

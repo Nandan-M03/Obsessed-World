@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" width="200" height="250">
+  <defs>
+    <radialGradient id="a" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#d9274c"/><stop offset="1" stop-color="#8d0d2c"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e53e61"/><stop offset="1" stop-color="#9d1436"/></linearGradient>
+  </defs>
+  <!-- gracefully bent stem -->
+  <path d="M108 100 C112 128 134 140 126 170 C118 198 84 204 86 240" fill="none" stroke="#4f7a4a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M127 160 C146 130 176 134 188 142 C176 164 150 174 127 160Z" fill="#6c9a5c"/>
+  <path d="M129 160 C148 150 164 146 180 144" fill="none" stroke="#3f6a3d" stroke-width="1.6"/>
+  <path d="M100 205 C76 184 50 192 40 204 C56 222 82 224 100 205Z" fill="#7aa768"/>
+  <path d="M98 205 C80 202 64 202 48 204" fill="none" stroke="#3f6a3d" stroke-width="1.6"/>
+  <path d="M114 138 l9 -5 -5 9z M112 190 l-10 -3 8 -5z" fill="#4f7a4a"/>
+  <!-- sepals -->
+  <path d="M106 106 C84 112 70 124 64 134 C84 134 100 124 108 112 C112 130 124 140 136 144 C132 128 124 114 114 106Z" fill="#5d8a50"/>
+  <!-- bloom, gently nodding -->
+  <g transform="rotate(-10 100 66)">
+    <path d="M100 116 C52 116 28 82 36 46 C50 30 68 40 74 48 C80 14 126 10 134 44 C146 28 164 36 166 48 C172 88 146 116 100 116Z" fill="url(#a)"/>
+    <path d="M52 48 C52 22 90 6 116 16 C142 16 156 36 148 56 C132 34 74 32 52 48Z" fill="#b51b40"/>
+    <path d="M62 52 C66 28 100 18 126 30 C142 40 140 62 128 72 C130 46 88 34 62 52Z" fill="url(#b)"/>
+    <path d="M70 60 C72 40 104 30 120 44 C132 58 118 80 100 80 C80 80 70 70 70 60Z" fill="#8d0d2c"/>
+    <path d="M82 58 C86 44 108 42 114 54 C118 66 104 74 94 68 C86 62 94 52 104 55" fill="none" stroke="#f0607d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M36 46 C42 84 70 98 108 92 C90 118 44 110 36 46Z" fill="url(#b)"/>
+    <path d="M166 48 C160 88 132 104 92 90 C104 122 172 112 166 48Z" fill="url(#b)"/>
+    <path d="M58 76 C70 104 128 110 148 74 C150 118 66 132 58 76Z" fill="#c42249"/>
+    <path d="M37 50 C44 82 68 96 104 93 M165 52 C158 84 134 100 100 92 M60 79 C76 104 126 108 147 77" fill="none" stroke="#f7899e" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>
